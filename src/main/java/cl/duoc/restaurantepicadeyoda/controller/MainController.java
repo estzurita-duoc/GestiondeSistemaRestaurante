@@ -1,5 +1,230 @@
 package cl.duoc.restaurantepicadeyoda.controller;
 
+import cl.duoc.restaurantepicadeyoda.dao.MenuDAO;
+import cl.duoc.restaurantepicadeyoda.dao.MenuMySQLDAO;
+import cl.duoc.restaurantepicadeyoda.dao.PersistenciaException;
+import cl.duoc.restaurantepicadeyoda.modelo.Almuerzo;
+import cl.duoc.restaurantepicadeyoda.modelo.Desayuno;
+import cl.duoc.restaurantepicadeyoda.modelo.Menu;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+
+import java.util.Locale;
+
 public class MainController {
 
+    private final MenuDAO dao = new MenuMySQLDAO();
+
+    private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
+
+    @FXML private ComboBox<String> cbTipo;
+    @FXML private TextField txtDescripcion;
+    @FXML private TextField txtCantidad;
+    @FXML private CheckBox chkAgregadoDesayuno;
+    @FXML private CheckBox chkParaLlevar;
+    @FXML private CheckBox chkAgregadoAlmuerzo;
+    @FXML private Button btnRegistrar;
+    @FXML private Button btnCancelar;
+
+    @FXML private TableView<Menu> tabla;
+    @FXML private TableColumn<Menu, Integer> colId;
+    @FXML private TableColumn<Menu, String> colTipo;
+    @FXML private TableColumn<Menu, String> colDescripcion;
+    @FXML private TableColumn<Menu, Integer> colCantidad;
+    @FXML private TableColumn<Menu, String> colDetalle;
+    @FXML private TableColumn<Menu, String> colCosto;
+
+    @FXML private Label lblMensaje;
+
+    private Menu enEdicion;
+
+    @FXML
+    private void initialize() {
+        cbTipo.setItems(FXCollections.observableArrayList(Desayuno.TIPO, Almuerzo.TIPO));
+        cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
+
+        colId.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getId()));
+        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
+        colDescripcion.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDescripcion()));
+        colCantidad.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCantidad()));
+        colDetalle.setCellValueFactory(c -> new SimpleStringProperty(obtenerDetalle(c.getValue())));
+        colCosto.setCellValueFactory(c ->
+                new SimpleStringProperty(formatearCosto(c.getValue().calcularCostoMenu())));
+        tabla.setPlaceholder(new Label("No hay menús para mostrar."));
+
+        limpiarFormulario();
+        cargarTabla();
+    }
+
+    @FXML
+    private void onRegistrar() {
+        Menu menu;
+        try {
+            menu = crearDesdeFormulario();
+        } catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+            return;
+        }
+
+        try {
+            if (enEdicion == null) {
+                dao.insertar(menu);
+                cargarTabla();
+                limpiarFormulario();
+                mostrarExito(describir(menu) + " registrado correctamente.");
+            } else {
+                menu.setId(enEdicion.getId());
+                dao.actualizar(menu);
+                cargarTabla();
+                limpiarFormulario();
+                mostrarExito(describir(menu) + " actualizado correctamente.");
+            }
+        } catch (PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onEditar() {
+        Menu seleccionada = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarError("Selecciona un menú de la tabla para editar.");
+            return;
+        }
+        enEdicion = seleccionada;
+        cbTipo.setValue(seleccionada.getTipo());
+        cbTipo.setDisable(true);
+        txtDescripcion.setText(seleccionada.getDescripcion());
+        txtCantidad.setText(String.valueOf(seleccionada.getCantidad()));
+        if (seleccionada instanceof Desayuno desayuno) {
+            chkAgregadoDesayuno.setSelected(desayuno.isAgregadoDesayuno());
+            chkParaLlevar.setSelected(desayuno.isParaLlevar());
+        } else if (seleccionada instanceof Almuerzo almuerzo) {
+            chkAgregadoAlmuerzo.setSelected(almuerzo.isAgregadoAlmuerzo());
+        }
+        btnRegistrar.setText("Guardar cambios");
+        btnCancelar.setDisable(false);
+        txtDescripcion.requestFocus();
+        mostrarInfo("Editando " + describir(seleccionada)
+                + ". Modifica los datos y presiona Guardar cambios.");
+    }
+
+    @FXML
+    private void onCancelar() {
+        limpiarFormulario();
+        mostrarInfo("Edición cancelada.");
+    }
+
+    @FXML
+    private void onEliminar() {
+        Menu seleccionada = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarError("Selecciona un menú de la tabla para eliminar.");
+            return;
+        }
+        try {
+            dao.eliminar(seleccionada.getId());
+            if (enEdicion != null && enEdicion.getId() == seleccionada.getId()) {
+                limpiarFormulario();
+            }
+            cargarTabla();
+            mostrarExito(describir(seleccionada) + " eliminado correctamente.");
+        } catch (PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
+    }
+
+    private void cargarTabla() {
+        try {
+            tabla.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
+        } catch (PersistenciaException e) {
+            tabla.getItems().clear();
+            mostrarError("Error al leer la información: " + e.getMessage());
+        }
+    }
+
+    private Menu crearDesdeFormulario() {
+        String tipo = cbTipo.getValue();
+        if (tipo == null) {
+            throw new IllegalArgumentException("Selecciona el tipo.");
+        }
+        String descripcion = txtDescripcion.getText();
+        int cantidad = leerEntero(txtCantidad.getText(), "Cantidad: debe ser un número entero.");
+
+        if (Desayuno.TIPO.equals(tipo)) {
+            return new Desayuno(descripcion, cantidad, chkAgregadoDesayuno.isSelected(), chkParaLlevar.isSelected());
+        }
+        return new Almuerzo(descripcion, cantidad, chkAgregadoAlmuerzo.isSelected());
+    }
+
+    private int leerEntero(String texto, String mensajeError) {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(mensajeError);
+        }
+    }
+
+    private String obtenerDetalle(Menu m) {
+        if (m instanceof Desayuno d) {
+            return (d.isAgregadoDesayuno() ? "Con agregado (+$1.000 c/u)" : "Sin agregado") +
+                    (d.isParaLlevar() ? " | Para llevar (+$500)" : " | En local");
+        } else if (m instanceof Almuerzo a) {
+            return a.isAgregadoAlmuerzo() ? "Con postre y jugo (+$1.500 c/u)" : "Solo plato fondo";
+        }
+        return "";
+    }
+
+    private void actualizarCamposPorTipo() {
+        boolean esTipo1 = Desayuno.TIPO.equals(cbTipo.getValue());
+        boolean esTipo2 = Almuerzo.TIPO.equals(cbTipo.getValue());
+        chkAgregadoDesayuno.setDisable(!esTipo1);
+        chkParaLlevar.setDisable(!esTipo1);
+        chkAgregadoAlmuerzo.setDisable(!esTipo2);
+    }
+
+    private void limpiarFormulario() {
+        enEdicion = null;
+        cbTipo.setDisable(false);
+        cbTipo.setValue(null);
+        txtDescripcion.clear();
+        txtCantidad.clear();
+        chkAgregadoDesayuno.setSelected(false);
+        chkParaLlevar.setSelected(false);
+        chkAgregadoAlmuerzo.setSelected(false);
+        btnRegistrar.setText("Registrar");
+        btnCancelar.setDisable(true);
+        actualizarCamposPorTipo();
+        tabla.getSelectionModel().clearSelection();
+    }
+
+    private String describir(Menu registro) {
+        return registro.getDescripcion() + " (" + registro.getTipo() + ")";
+    }
+
+    private String formatearCosto(double costo) {
+        return String.format(LOCALE_CL, "$%,.0f", costo);
+    }
+
+    private void mostrarExito(String mensaje) {
+        mostrarMensaje(mensaje, "#eef5ec", "#a9cfa1", "#1e4620");
+    }
+
+    private void mostrarInfo(String mensaje) {
+        mostrarMensaje(mensaje, "#eef3f8", "#a8c1d9", "#1f3a56");
+    }
+
+    private void mostrarError(String mensaje) {
+        mostrarMensaje(mensaje, "#fbeeee", "#e0a3a3", "#8a1f1f");
+    }
+
+    private void mostrarMensaje(String mensaje, String fondo, String borde, String texto) {
+        lblMensaje.setStyle("-fx-padding: 8 10 8 10; -fx-background-color: " + fondo
+                + "; -fx-border-color: " + borde + "; -fx-text-fill: " + texto + ";");
+        lblMensaje.setText(mensaje);
+    }
 }
+
