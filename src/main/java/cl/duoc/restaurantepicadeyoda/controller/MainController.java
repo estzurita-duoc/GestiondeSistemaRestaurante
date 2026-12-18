@@ -1,7 +1,6 @@
 package cl.duoc.restaurantepicadeyoda.controller;
 
-import cl.duoc.restaurantepicadeyoda.dao.MenuDAO;
-import cl.duoc.restaurantepicadeyoda.dao.MenuMySQLDAO;
+import cl.duoc.restaurantepicadeyoda.dao.MenuRepository;
 import cl.duoc.restaurantepicadeyoda.dao.PersistenciaException;
 import cl.duoc.restaurantepicadeyoda.modelo.Almuerzo;
 import cl.duoc.restaurantepicadeyoda.modelo.Desayuno;
@@ -16,7 +15,7 @@ import java.util.Locale;
 
 public class MainController {
 
-    private final MenuDAO dao = new MenuMySQLDAO();
+    private MenuRepository repository;
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
@@ -41,6 +40,14 @@ public class MainController {
 
     private Menu enEdicion;
 
+    public void setRepository(MenuRepository repository) {
+        if (repository == null) {
+            throw new IllegalArgumentException("El repositorio no puede ser nulo.");
+        }
+        this.repository = repository;
+        cargarTabla();
+    }
+
     @FXML
     private void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList(Desayuno.TIPO, Almuerzo.TIPO));
@@ -56,7 +63,6 @@ public class MainController {
         tabla.setPlaceholder(new Label("No hay menús para mostrar."));
 
         limpiarFormulario();
-        cargarTabla();
     }
 
     @FXML
@@ -71,13 +77,13 @@ public class MainController {
 
         try {
             if (enEdicion == null) {
-                dao.insertar(menu);
+                repository.insertar(menu);
                 cargarTabla();
                 limpiarFormulario();
                 mostrarExito(describir(menu) + " registrado correctamente.");
             } else {
                 menu.setId(enEdicion.getId());
-                dao.actualizar(menu);
+                repository.actualizar(menu);
                 cargarTabla();
                 limpiarFormulario();
                 mostrarExito(describir(menu) + " actualizado correctamente.");
@@ -126,7 +132,7 @@ public class MainController {
             return;
         }
         try {
-            dao.eliminar(seleccionada.getId());
+            repository.eliminar(seleccionada.getId());
             if (enEdicion != null && enEdicion.getId() == seleccionada.getId()) {
                 limpiarFormulario();
             }
@@ -139,7 +145,7 @@ public class MainController {
 
     private void cargarTabla() {
         try {
-            tabla.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
+            tabla.setItems(FXCollections.observableArrayList(repository.obtenerTodos()));
         } catch (PersistenciaException e) {
             tabla.getItems().clear();
             mostrarError("Error al leer la información: " + e.getMessage());
@@ -227,4 +233,3 @@ public class MainController {
         lblMensaje.setText(mensaje);
     }
 }
-
