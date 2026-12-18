@@ -4,12 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8d9712c4-6674-4581-aab8-6f1e9dec7093" name="Changes" comment="">
+    <list default="true" id="c46b961d-469e-47b6-ba45-52b84b9a5ce9" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/dao/MenuRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/modelo/Almuerzo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/modelo/Almuerzo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/modelo/Desayuno.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/modelo/Desayuno.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/modelo/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/modelo/Menu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/modelo/ParaLlevar.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/modelo/ParaLlevar.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,33 +16,30 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Exception" />
         <option value="Class" />
-        <option value="Interface" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 3,
-  &quot;fromUser&quot;: false
-}</component>
-  <component name="ProjectId" id="3NZA32JIvuI7ooFzuewBJ20xXzI" />
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 3
+}]]></component>
+  <component name="ProjectId" id="3NeqAgMqntxDSo6v2gVEZu8dC7A" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Martinbranch",
+    "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -53,19 +47,9 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "onboarding.tips.debug.path": "C:/Users/marti/Downloads/N°3 POO/SistemaGestorRestaurante/src/main/java/org/example/Main.java",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
     "to.speed.mode.migration.done": "true"
-  },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
-    ]
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -76,29 +60,15 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="8d9712c4-6674-4581-aab8-6f1e9dec7093" name="Changes" comment="" />
-      <created>1797444012626</created>
+      <changelist id="c46b961d-469e-47b6-ba45-52b84b9a5ce9" name="Changes" comment="" />
+      <created>1797617738120</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1797444012626</updated>
+      <updated>1797617738120</updated>
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="UnknownFeatures">
-    <option featureType="dependencySupport" implementationName="java:org.openjfx:javafx-base" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/org/example/Main.java</url>
-          <line>13</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
