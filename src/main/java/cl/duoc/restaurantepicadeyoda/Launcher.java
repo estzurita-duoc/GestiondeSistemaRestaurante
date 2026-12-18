@@ -1,4 +1,8 @@
 package cl.duoc.restaurantepicadeyoda;
 
 public class Launcher {
+
+    public static void main(String[] args) {
+        App.main(args);
+    }
 }
