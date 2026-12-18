@@ -6,12 +6,22 @@
   <component name="ChangeListManager">
     <list default="true" id="dcc72012-3166-4cc7-b606-44525e8c4716" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/App.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/Launcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/Launcher.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/controller/DetalleController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/cl/duoc/restaurantepicadeyoda/detalle-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/controller/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/restaurantepicadeyoda/controller/MainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/cl/duoc/restaurantepicadeyoda/main-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cl/duoc/restaurantepicadeyoda/main-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -21,24 +31,28 @@
   &quot;associatedIndex&quot;: 3
 }</component>
   <component name="ProjectId" id="3Nc6Cer5zg1YI6v2JmcpfpY6r3o" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>

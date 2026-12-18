@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" prefWidth="360" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.restaurantepicadeyoda.controller.DetalleController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Detalle del Pedido" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <Separator/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="ID:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label fx:id="lblId" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label fx:id="lblTipo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Label fx:id="lblDescripcion" wrapText="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Cantidad:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label fx:id="lblCantidad" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Detalle:" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Label fx:id="lblDetalle" wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Costo total:" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <Label fx:id="lblCosto" style="-fx-font-weight: bold; -fx-text-fill: #1e4620;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Cerrar" onAction="#onCerrar"/>
+    </HBox>
+</VBox>

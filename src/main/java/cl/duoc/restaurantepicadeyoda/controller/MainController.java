@@ -1,5 +1,6 @@
 package cl.duoc.restaurantepicadeyoda.controller;
 
+import cl.duoc.restaurantepicadeyoda.App;
 import cl.duoc.restaurantepicadeyoda.dao.MenuRepository;
 import cl.duoc.restaurantepicadeyoda.dao.PersistenciaException;
 import cl.duoc.restaurantepicadeyoda.modelo.Almuerzo;
@@ -8,9 +9,17 @@ import cl.duoc.restaurantepicadeyoda.modelo.Menu;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Locale;
 
 public class MainController {
@@ -28,6 +37,8 @@ public class MainController {
     @FXML private Button btnRegistrar;
     @FXML private Button btnCancelar;
 
+    @FXML private TextField txtBuscar;
+
     @FXML private TableView<Menu> tabla;
     @FXML private TableColumn<Menu, Integer> colId;
     @FXML private TableColumn<Menu, String> colTipo;
@@ -38,6 +49,8 @@ public class MainController {
 
     @FXML private Label lblMensaje;
 
+    private final ObservableList<Menu> listaMenus = FXCollections.observableArrayList();
+    private FilteredList<Menu> listaFiltrada;
     private Menu enEdicion;
 
     public void setRepository(MenuRepository repository) {
@@ -61,6 +74,22 @@ public class MainController {
         colCosto.setCellValueFactory(c ->
                 new SimpleStringProperty(formatearCosto(c.getValue().calcularCostoMenu())));
         tabla.setPlaceholder(new Label("No hay menús para mostrar."));
+
+        listaFiltrada = new FilteredList<>(listaMenus, m -> true);
+        SortedList<Menu> listaOrdenada = new SortedList<>(listaFiltrada);
+        listaOrdenada.comparatorProperty().bind(tabla.comparatorProperty());
+        tabla.setItems(listaOrdenada);
+
+        txtBuscar.textProperty().addListener((obs, anterior, texto) -> {
+            String filtro = (texto == null) ? "" : texto.trim().toLowerCase();
+            listaFiltrada.setPredicate(menu -> {
+                if (filtro.isEmpty()) {
+                    return true;
+                }
+                return menu.getDescripcion().toLowerCase().contains(filtro)
+                        || menu.getTipo().toLowerCase().contains(filtro);
+            });
+        });
 
         limpiarFormulario();
     }
@@ -90,6 +119,36 @@ public class MainController {
             }
         } catch (PersistenciaException e) {
             mostrarError(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onVerDetalle() {
+        Menu seleccionada = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarError("Selecciona un menú de la tabla para ver su detalle.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("detalle-view.fxml"));
+            Scene scene = new Scene(loader.load());
+
+            DetalleController detalleController = loader.getController();
+            detalleController.setMenu(
+                    seleccionada,
+                    obtenerDetalle(seleccionada),
+                    formatearCosto(seleccionada.calcularCostoMenu())
+            );
+
+            Stage stage = new Stage();
+            stage.setTitle("Detalle — " + seleccionada.getDescripcion());
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initOwner(tabla.getScene().getWindow());
+            stage.setScene(scene);
+            stage.showAndWait();
+        } catch (IOException e) {
+            mostrarError("No fue posible abrir la ventana de detalle.");
         }
     }
 
@@ -145,9 +204,9 @@ public class MainController {
 
     private void cargarTabla() {
         try {
-            tabla.setItems(FXCollections.observableArrayList(repository.obtenerTodos()));
+            listaMenus.setAll(repository.obtenerTodos());
         } catch (PersistenciaException e) {
-            tabla.getItems().clear();
+            listaMenus.clear();
             mostrarError("Error al leer la información: " + e.getMessage());
         }
     }
